@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 18% 8%, #e6edff 0, transparent 38%),
+    #f7f8fc;
+}

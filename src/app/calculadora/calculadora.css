@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  width: min(100%, 390px);
+}
+
+.calculator {
+  padding: 28px;
+  border: 1px solid #e6e9f0;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 24px 70px #2535521a;
+}
+
+.calculator__heading {
+  margin-bottom: 24px;
+}
+
+.calculator__eyebrow {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.calculator__heading h1 {
+  margin: 0;
+  color: #17233b;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.calculator__screen {
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f3f6fb;
+  text-align: right;
+}
+
+.calculator__expression {
+  min-height: 1.25rem;
+  overflow: hidden;
+  margin: 0 0 6px;
+  color: #71809a;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calculator__display {
+  overflow: hidden;
+  margin: 0;
+  color: #17233b;
+  font-size: clamp(1.7rem, 8vw, 2.45rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calculator__display--error {
+  color: #c2413b;
+  font-size: clamp(1rem, 5vw, 1.4rem);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.key {
+  min-height: 58px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.key:hover {
+  transform: translateY(-1px);
+}
+
+.key:focus-visible {
+  outline: 3px solid #8daeff;
+  outline-offset: 2px;
+}
+
+.key--number {
+  background: #f4f6fa;
+  color: #24324b;
+}
+
+.key--number:hover {
+  background: #e8edf5;
+}
+
+.key--utility {
+  background: #e9eef8;
+  color: #344b73;
+}
+
+.key--utility:hover {
+  background: #dce5f4;
+}
+
+.key--operator {
+  background: #eaf0ff;
+  color: #4168c5;
+}
+
+.key--operator:hover {
+  background: #dce6ff;
+}
+
+.key--zero {
+  grid-column: span 2;
+}
+
+.key--equals {
+  grid-column: 4;
+  grid-row: 4 / span 2;
+  background: #426ce0;
+  color: #fff;
+}
+
+.key--equals:hover {
+  background: #3158c3;
+}
+
+@media (max-width: 420px) {
+  .calculator {
+    padding: 22px;
+  }
+
+  .keypad {
+    gap: 8px;
+  }
+
+  .key {
+    min-height: 54px;
+  }
+}

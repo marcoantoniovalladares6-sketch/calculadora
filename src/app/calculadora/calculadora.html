@@ -1,0 +1,40 @@
+<section class="calculator" aria-label="Calculadora">
+  <header class="calculator__heading">
+    <p class="calculator__eyebrow">CALCULADORA</p>
+    <h1>Haz tus cuentas</h1>
+  </header>
+
+  <div class="calculator__screen" aria-live="polite" aria-atomic="true">
+    <p class="calculator__expression">{{ calculator.expression() || ' ' }}</p>
+    @if (calculator.error(); as error) {
+      <p class="calculator__display calculator__display--error">{{ error }}</p>
+    } @else {
+      <p class="calculator__display">{{ calculator.display() }}</p>
+    }
+  </div>
+
+  <div class="keypad">
+    <button class="key key--utility" type="button" (click)="calculator.clear()" aria-label="Limpiar todo">C</button>
+    <button class="key key--utility" type="button" (click)="calculator.backspace()" aria-label="Borrar último dígito">⌫</button>
+    <button class="key key--operator" type="button" (click)="calculator.setOperator('/')" aria-label="Dividir">÷</button>
+    <button class="key key--operator" type="button" (click)="calculator.setOperator('*')" aria-label="Multiplicar">×</button>
+
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('7')">7</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('8')">8</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('9')">9</button>
+    <button class="key key--operator" type="button" (click)="calculator.setOperator('-')" aria-label="Restar">−</button>
+
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('4')">4</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('5')">5</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('6')">6</button>
+    <button class="key key--operator" type="button" (click)="calculator.setOperator('+')" aria-label="Sumar">+</button>
+
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('1')">1</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('2')">2</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('3')">3</button>
+
+    <button class="key key--number key--zero" type="button" (click)="calculator.inputDigit('0')">0</button>
+    <button class="key key--number" type="button" (click)="calculator.inputDigit('.')">.</button>
+    <button class="key key--equals" type="button" (click)="calculator.calculate()" aria-label="Calcular resultado">=</button>
+  </div>
+</section>
